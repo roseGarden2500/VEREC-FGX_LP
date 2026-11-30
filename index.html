@@ -11,6 +11,7 @@
             --secondary: #2b6cb0;
             --accent: #2b6cb0;
             --cta: #28a745;
+            --cta-secondary: #2f855a;
             --vector-btn: #0066cc;
             --text: #2d3748;
             --bg: #f7fafc;
@@ -80,6 +81,33 @@
         p {
             margin-bottom: 20px;
         }
+        code {
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+        .screenshot-box {
+            margin: 25px 0;
+            padding: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .screenshot-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #cbd5e0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .screenshot-caption {
+            margin-top: 10px;
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            color: #4a5568;
+        }
         .feature-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -146,15 +174,15 @@
         .cta-buttons {
             display: flex;
             justify-content: center;
-            gap: 20px;
+            gap: 16px;
             flex-wrap: wrap;
             margin-top: 20px;
         }
         .btn {
             display: inline-block;
             color: #fff;
-            padding: 16px 30px;
-            font-size: 1.1rem;
+            padding: 15px 24px;
+            font-size: 1.05rem;
             text-decoration: none;
             border-radius: 6px;
             font-weight: bold;
@@ -166,6 +194,13 @@
         }
         .btn-download:hover {
             background: #218838;
+            transform: translateY(-2px);
+        }
+        .btn-download-part {
+            background: var(--cta-secondary);
+        }
+        .btn-download-part:hover {
+            background: #276749;
             transform: translateY(-2px);
         }
         .btn-vector {
@@ -194,6 +229,16 @@
             color: #718096;
             font-size: 0.9rem;
         }
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+            .spec-list strong {
+                display: block;
+                width: auto;
+                margin-bottom: 2px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -201,7 +246,7 @@
     <header>
         <img src="VEREC-FGX-ICON.png" alt="VEREC-FGX アイコン" class="header-logo">
         <h1>VEREC-FGX</h1>
-        <div class="subtitle">Verbal Recognition Engine & Component（高精度オフライン音声文字起こし）</div>
+        <div class="subtitle">Verbal Recognition Engine &amp; Component（高精度オフライン音声文字起こし）</div>
         <div class="badge">シェアウェア（無料試用：10回まで） / 完全ローカル完結型</div>
     </header>
 
@@ -209,13 +254,18 @@
 
         <h2>VEREC-FGXとは？</h2>
         <p><strong>VEREC-FGX</strong>は、録音から文字起こしまで、データは一切外に出さない、完全ローカルの高精度なAI音声認識モデルを搭載した文字起こしデスクトップアプリケーションです。スマホで録音したファイルはQRコードで簡単にPCに転送でき、情報漏洩を心配することなく、重要な会議、取材、機密情報の含まれる打合せなどの音声録音から文字起こしを行えます。</p>
-        <p>必要なファイルはすべてパッケージに含まれているため、複雑なインストールや初期設定をすることなく、解凍するだけでそのままご利用いただけます。</p>
+        <p>必要なファイルはすべてパッケージに含まれているため、複雑な環境構築や初期設定をすることなく、インストーラーで導入するだけでそのままご利用いただけます。</p>
+
+        <div class="screenshot-box">
+            <img src="VEREC-FGX-Open.png" alt="VEREC-FGX 起動時の画面キャプチャ">
+            <p class="screenshot-caption">VEREC-FGX 起動時の画面（ローカル環境でそのまま操作を開始できます）</p>
+        </div>
 
         <h2>VEREC-FGXが選ばれる特徴</h2>
         <div class="feature-grid">
             <div class="feature-card">
                 <h3>1. スマホから直接送れる「QRコード音声転送」機能</h3>
-                <p>スマホで録音した音声を、画面に表示されるQRコードを読み取るだけでPCへ直接転送（※同一Wi-Fi内）。ケーブル接続やクラウド共有を挟むことなく、手元で手軽に文字起こしを開始できます。<strong>スマホでの録音は音声品質が高いため、文字起こしの精度向上に強く推奨されます。</strong></p>
+                <p>スマホで録音した音声を、画面に表示されるQRコードを読み取るだけでPCへ直接転送（※同一Wi-Fi内）。ケーブル接続やクラウド共有を挟むことなく、手元で手軽に文字起こしを開始できます。<strong>スマホでの録音は音声品質が高いため、文字起こしの音源として適しています。</strong></p>
             </div>
 
             <div class="feature-card">
@@ -245,30 +295,30 @@
         </div>
 
         <h2>📦 インストールおよびアンインストール方法</h2>
-        
+
         <h3>📥 インストール手順</h3>
-        <p>本ソフトウェアはレジストリ等を使用しないポータブル設計になっています。</p>
+        <p>ダウンロードするファイルは <strong><code>VEREC-FGX-SETUP.zip</code></strong> と <strong><code>VEREC-FGX-data.7z.002</code></strong> の2つです。以下の手順でセットアップを実行してください。</p>
         <ol>
-            <li>Vectorなどのダウンロードページ、または提供されたZIPファイルを任意の場所にダウンロードします。</li>
-            <li>ダウンロードした ZIP フォルダを右クリックして「すべて展開」等で解凍します。</li>
+            <li><strong><code>VEREC-FGX-SETUP.zip</code></strong> と <strong><code>VEREC-FGX-data.7z.002</code></strong> の両方をダウンロードします。</li>
+            <li><strong><code>VEREC-FGX-SETUP.zip</code></strong> を解凍します。解凍すると、<strong><code>VEREC-FGX-SETUP</code></strong> フォルダが作成され、その中に <code>ReadMe.md</code>、<code>VEREC-FGX-setup.exe</code>、<code>VEREC-FGX-data.7z.001</code> が配置されます。</li>
+            <li>手順1でダウンロードした <strong><code>VEREC-FGX-data.7z.002</code></strong> を、解凍してできた <strong><code>VEREC-FGX-SETUP</code></strong> フォルダの中へ移動（コピー）します。</li>
+            <li><strong><code>VEREC-FGX-SETUP</code></strong> フォルダ内の <strong><code>VEREC-FGX-setup.exe</code></strong> をダブルクリックして実行し、画面の指示に従ってインストールを進めます（通常は <code>C:\Program Files\VEREC-FGX</code> にインストールされます）。</li>
+            <li>インストール完了後、デスクトップのショートカット <strong><code>VEREC-FGX</code></strong> 等から起動してご利用ください。</li>
         </ol>
 
         <div class="warning-box">
-            <h4>⚠️ 配置場所と権限に関する重要なご注意</h4>
-            <p><code>C:\Program Files</code> などの<strong>管理者権限が必要なフォルダに配置して実行した場合</strong>、スマホ連携機能（音声転送）などで書き込み権限エラー（Bad Request）が発生する場合があります。</p>
-            <p><strong>「デスクトップ」や「ドキュメント」など、ユーザー権限で自由に書き込みができるフォルダ</strong>にフォルダごと配置して利用いただくのが簡単で安全です。万が一エラーが発生する場合は、ファイルを右クリックして<strong>「管理者として実行」</strong>をお試しください。</p>
-            <p style="margin-bottom: 0;">なお、Program Filesなど管理者権限が必要なフォルダに配置した場合は、フォルダのプロパティのセキュリティタブでUsersを選択し、アクセス許可の編集で「書き込み」にチェックを入れることでスマホ連携機能は正常に動作するようになります。</p>
+            <h4>⚠️ ファイル配置・空き容量・権限に関する重要なご注意</h4>
+            <p><code>VEREC-FGX-data.7z.002</code> が <code>VEREC-FGX-SETUP</code> フォルダ内（<code>VEREC-FGX-setup.exe</code> と同じフォルダ）に揃っていないと、アーカイブの展開に失敗します。</p>
+            <p>インストール先をCドライブ以外（Dドライブ等）に指定した場合でも、解凍処理の一時作業領域として <strong>Cドライブ（<code>%LOCALAPPDATA%\Temp</code>）</strong> を使用するため、Cドライブにも十分な空き容量（1.9GB以上）を確保してください。</p>
+            <p style="margin-bottom: 0;">万が一、スマホ連携機能（音声転送）などで権限エラー（Bad Request）が発生する場合は、ショートカットや実行ファイルを右クリックして<strong>「管理者として実行」</strong>をお試しください。</p>
         </div>
 
-        <ol start="3">
-            <li>解凍されたフォルダ内にある <strong><code>VEREC-FGX.exe</code></strong> を実行してご利用ください。（※ショートカットを作成するか、スタートにピン留めしておくと便利です）</li>
-        </ol>
-
         <h3>🗑️ アンインストール（削除）手順</h3>
-        <p>本ソフトウェアはシステム（レジストリやシステムフォルダ）にファイルや設定を一切書き込みません。そのため、アンインストールは以下の簡単な操作だけで完了します。</p>
+        <p>本ソフトウェアはインストーラーで導入されるため、Windowsの標準機能から安全にアンインストールできます。</p>
         <ol>
-            <li>本ソフトウェアを終了していることを確認します。</li>
-            <li>配置した <strong><code>VEREC-FGX</code> フォルダ（およびデスクトップ等に作成したショートカット）ごとゴミ箱へ移動して削除</strong>してください。これですべてのデータが完全に削除されます。</li>
+            <li>VEREC-FGXを終了していることを確認します。</li>
+            <li>Windowsの「設定（アプリ ＞ インストールされているアプリ）」またはコントロールパネルの「プログラムと機能」を開きます。</li>
+            <li>一覧から <strong><code>VEREC-FGX</code></strong> を選択し、<strong>「アンインストール」</strong> を実行します。画面の指示に従って削除を完了してください。</li>
         </ol>
 
         <h2>⚠️ ご利用の前の重要な注意事項</h2>
@@ -289,7 +339,12 @@
         </ol>
 
         <h2>🚀 使い方・操作手順</h2>
-        
+
+        <div class="screenshot-box">
+            <img src="VEREC-FGX-Writing.png" alt="VEREC-FGX 文字起こし中の画面キャプチャ">
+            <p class="screenshot-caption">VEREC-FGX 文字起こし中の画面（音声入力・ファイル読み込みからテキスト化までローカルで処理）</p>
+        </div>
+
         <h3>1. PCマイクでリアルタイム文字起こし</h3>
         <ol>
             <li>画面上の「PCマイクでリアルタイム文字起こし」タブを選びます。</li>
@@ -314,14 +369,14 @@
 
         <h2>動作環境</h2>
         <ul class="spec-list">
-            <li><strong>対応OS:</strong> Windows 10 / 11 (64bit)</li>
+            <li><strong>対応OS:</strong> Windows 10 / Windows 11 (64bit)</li>
             <li><strong>動作環境:</strong> 標準的なWindowsノートPC / デスクトップPC</li>
-            <li><strong>事前準備:</strong> 不要（必要なランタイム類はすべて同梱・解凍してすぐ実行可能）</li>
+            <li><strong>事前準備:</strong> インストーラーを実行するだけで導入可能（必要なランタイム・モデルは同梱）</li>
             <li><strong>インターネット:</strong> 通常時は不要（完全ローカル完結） ※ライセンス認証時のみインターネット接続が必要です。</li>
         </ul>
 
         <h2>試用制限とライセンスについて</h2>
-        <p>本ソフトウェアはシェアウェアです。解凍後、<strong>無料試用枠【10回】</strong>まで全機能をお試しいただけます。継続してご利用いただくには、Vectorで販売の正規ライセンスキーのご購入が必要です。</p>
+        <p>本ソフトウェアはシェアウェアです。インストール後、<strong>無料試用枠【10回】</strong>まで全機能をお試しいただけます。継続してご利用いただくには、Vectorで販売の正規ライセンスキーのご購入が必要です。</p>
         <p>1ライセンスにつき、所有者ご本人様が管理・使用する<strong>最大3台までのPC</strong>でご利用いただけます。</p>
 
         <!-- 免責事項 -->
@@ -334,9 +389,10 @@
 
         <div class="cta-section">
             <h3>今すぐVEREC-FGXを試す / 購入する</h3>
-            <p>まずは無料試用版（10回まで）で、高精度なオフライン文字起こしをご体験ください。</p>
+            <p>まずは無料試用版（10回まで）で、高精度なオフライン文字起こしをご体験ください。<br><strong>VEREC-FGX-SETUP.zip</strong> と <strong>VEREC-FGX-data.7z.002</strong> の2ファイルをダウンロードしてください。</p>
             <div class="cta-buttons">
-                <a href="https://github.com/roseGarden2500/VEREC-FGX_LP/releases/download/v1.0.0/VEREC-FGX_v1.0.0.zip" class="btn btn-download">アプリをダウンロード (.zip)</a>
+                <a href="https://github.com/roseGarden2500/VEREC-FGX_LP/releases/download/v1.0.0/VEREC-FGX-SETUP.zip" class="btn btn-download">1. VEREC-FGX-SETUP.zip をダウンロード</a>
+                <a href="https://github.com/roseGarden2500/VEREC-FGX_LP/releases/download/v1.0.0/VEREC-FGX-data.7z.002" class="btn btn-download-part">2. VEREC-FGX-data.7z.002 をダウンロード</a>
                 <a href="#" class="btn btn-vector">ライセンスをVectorで購入（準備中）</a>
             </div>
         </div>
